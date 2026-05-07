@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Villanueva 3 S.A. - Transporte de hormigón en camiones hormigonera. Coordinación de entregas." />
+  <title>Villanueva 3 S.A. | Transporte de Hormigón</title>
+
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+   :root{
+  --blue:#0b4fb3;
+  --blue2:#062a63;
+  --blue3:#041b3f;
+
+  --text:#0b1220;
+  --muted:#3b4a66;
+
+  --line:rgba(4,27,63,.18);
+  --shadow: 0 10px 26px rgba(0,0,0,.12);
+  --radius: 18px;
+  --max: 1100px;
+
+  --bg:#eef3ff;     /* fondo general azulado */
+  --soft:#dfeaff;   /* secciones "light" más azul oscuro */
+}
+
+
+    *{ box-sizing:border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height:1.55;
+}
+
+
+    a{ color:inherit; text-decoration:none; }
+    section{ scroll-margin-top: 90px; }
+    .container{ width:min(var(--max), calc(100% - 40px)); margin:0 auto; }
+
+    header{
+      position: sticky;
+      top:0;
+      z-index:50;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:10px 0;
+      gap:12px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 260px;
+    }
+
+    .logo-img{
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 6px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand strong{ font-size:14px; display:block; }
+    .brand span{ font-size:12px; color:var(--muted); display:block; margin-top:2px; }
+
+    nav ul{ list-style:none; padding:0; margin:0; display:flex; gap:14px; }
+    nav a{
+      font-size:13px;
+      color: var(--muted);
+      padding:8px 10px;
+      border-radius: 10px;
+    }
+    nav a:hover{ background: rgba(11,79,179,.07); color: var(--blue2); }
+
+    .nav-cta{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:9px 12px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background: #fff;
+      color: var(--blue2);
+      font-weight:700;
+      font-size:13px;
+      box-shadow: 0 6px 14px rgba(0,0,0,.06);
+      cursor:pointer;
+      white-space: nowrap;
+    }
+    .btn.primary{
+      border-color: rgba(11,79,179,.25);
+      background: var(--blue);
+      color:#fff;
+    }
+    .btn.whatsapp{
+      border-color: rgba(34,197,94,.25);
+      background: #16a34a;
+      color:#fff;
+    }
+    .btn.company{
+      background: rgba(11,79,179,.06);
+      border-color: rgba(10,63,144,.18);
+      color: var(--blue2);
+    }
+
+    .hamburger{
+      display:none;
+      width:44px; height:44px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background: #fff;
+    }
+    .hamburger span{
+      display:block; width:18px; height:2px; margin:0 auto;
+      background: rgba(11,18,32,.7);
+      position:relative;
+    }
+    .hamburger span:before,.hamburger span:after{
+      content:""; position:absolute; left:0; width:18px; height:2px;
+      background: rgba(11,18,32,.7);
+    }
+    .hamburger span:before{ top:-6px; }
+    .hamburger span:after{ top:6px; }
+
+    .mobile-menu{ display:none; padding: 0 0 14px; }
+    .mobile-menu.open{ display:block; }
+    .mobile-menu a{
+      display:block;
+      padding:12px 10px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background: #fff;
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .band{ padding: 42px 0; border-bottom: 1px solid var(--line); }
+    .band.white{ background: #fff; }
+    .band.light{ background: var(--soft); }
+    .band.blue{
+      color:#fff;
+      background: var(--blue2);
+    }
+
+    /* HERO sobrio con foto, sin overlays ni ruido */
+    #inicio.band.blue{
+      background:
+        linear-gradient(90deg, rgba(10,63,144,.88) 0%, rgba(10,63,144,.72) 55%, rgba(10,63,144,.55) 100%),
+        url("hero-flota.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 70vh;
+      display:flex;
+      align-items:center;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    .hero h1{
+      font-size: clamp(28px, 3.4vw, 42px);
+      line-height:1.1;
+      margin: 0 0 10px;
+    }
+    .hero p{ margin:0 0 14px; color: rgba(255,255,255,.92); max-width: 62ch; }
+
+    .hero-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+
+    .card{
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+      color: var(--text);
+    }
+    .card h3{ margin:6px 0 8px; font-size: 15px; }
+    .card p{ margin:0; color: var(--muted); font-size: 13px; }
+
+    .grid-3{ display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+    .grid-2{ display:grid; grid-template-columns: repeat(2, 1fr); gap:14px; }
+
+    /* iconos SIN emojis: etiquetas cortas */
+ .icon{
+  display:none;
+}
+
+
+
+    .contact-wrap{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+    .contact-item{
+      display:flex; gap:12px; align-items:flex-start;
+      padding:12px;
+      border:1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(11,79,179,.04);
+    }
+    .contact-item small{ color: var(--muted); display:block; margin-top:3px; }
+
+    form{ display:grid; gap:10px; }
+    label{ font-size:12px; color: var(--muted); }
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 12px;
+      border:1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      outline:none;
+    }
+    textarea{ min-height: 120px; resize: vertical; }
+    input:focus, textarea:focus{
+      border-color: rgba(11,79,179,.35);
+      box-shadow: 0 0 0 3px rgba(11,79,179,.10);
+    }
+    .form-row{ display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+    .note{ font-size:12px; color: var(--muted); margin: 8px 0 0; }
+
+    .map{
+      width:100%;
+      aspect-ratio: 16/10;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      background: white;
+    }
+    .map iframe{ width:100%; height:100%; border:0; }
+
+    footer{
+      padding: 22px 0 34px;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .footer-grid{ display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+
+    .legal-box{
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(11,79,179,.04);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .legal-box b{ color: var(--blue2); }
+
+    /* WhatsApp flotante sin emoji */
+    .wa-float{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1000;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius: 999px;
+      background: #16a34a;
+      color: white;
+      font-weight:800;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 10px 22px rgba(0,0,0,.14);
+    }
+
+    /* Aviso horario sobrio */
+    .hours-float{
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 1200;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 10px 22px rgba(0,0,0,.10);
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--text);
+      max-width: calc(100vw - 36px);
+    }
+    .hours-dot{
+      width:10px;
+      height:10px;
+      border-radius: 999px;
+      background: #999;
+      flex: 0 0 auto;
+    }
+    .hours-open .hours-dot{ background:#16a34a; }
+    .hours-closed .hours-dot{ background:#b91c1c; }
+
+    .hours-text{ display:flex; flex-direction: column; line-height: 1.15; }
+    .hours-text small{ font-weight: 700; color: var(--muted); }
+
+    /* Galería */
+    .gallery-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .gallery-item{
+      border-radius: var(--radius);
+      overflow:hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: #fff;
+      cursor: pointer;
+    }
+    .gallery-item img{
+      width:100%;
+      height: 220px;
+      object-fit: cover;
+      display:block;
+    }
+    .gallery-caption{ padding: 10px 12px; font-size: 13px; color: var(--muted); }
+
+    /* Lightbox simple */
+    .lightbox{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 2000;
+    }
+    .lightbox.open{ display: flex; }
+    .lightbox-inner{ width: min(980px, 100%); max-height: 90vh; position: relative; }
+    .lightbox-img{
+      width: 100%;
+      height: auto;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+      display:block;
+    }
+    .lightbox-close{
+      position:absolute;
+      top: -10px;
+      right: -10px;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.12);
+      color: white;
+      font-weight: 900;
+      cursor: pointer;
+      display:grid;
+      place-items:center;
+    }
+    .lightbox-nav{
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(0,0,0,.35);
+      color: white;
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      user-select: none;
+    }
+    .lightbox-prev{ left: -12px; }
+    .lightbox-next{ right: -12px; }
+    .lightbox-count{
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.18);
+      color: white;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    /* Alertas */
+    .alert-urgente{
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(185,28,28,.28);
+      background: rgba(185,28,28,.07);
+      color: #7f1d1d;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    /* Timeline */
+  .t-dot{
+  display:none;
+}
+
+
+    .t-card{
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+    }
+    .t-card h3{ margin: 0 0 6px; font-size: 15px; color: var(--blue2); }
+    .t-card p{ margin: 0; color: var(--muted); font-size: 13px; }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .grid-3{ grid-template-columns: 1fr; }
+      .grid-2{ grid-template-columns: 1fr; }
+      .contact-wrap{ grid-template-columns: 1fr; }
+      nav ul{ display:none; }
+      .hamburger{ display:inline-grid; place-items:center; }
+      .brand span{ display:none; }
+      .logo-img{ width: 60px; height: 60px; }
+      .gallery-grid{ grid-template-columns: 1fr; }
+      .gallery-item img{ height: 240px; }
+      .lightbox-prev{ left: 6px; }
+      .lightbox-next{ right: 6px; }
+      .hours-float{ left: 12px; bottom: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner" role="dialog" aria-modal="true">
+      <button class="lightbox-close" id="lightboxClose" type="button">X</button>
+      <div class="lightbox-count" id="lightboxCount">1 / 1</div>
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Imagen anterior">&lt;</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Imagen siguiente">&gt;</button>
+    </div>
+  </div>
+
+  <!-- Aviso horario -->
+  <div class="hours-float hours-closed" id="hoursFloat" aria-live="polite">
+    <span class="hours-dot" aria-hidden="true"></span>
+    <span class="hours-text">
+      <span id="hoursStatus">Comprobando horario...</span>
+      <small id="hoursNext">Horario: 08:00–13:00 · 15:00–18:00 (L–V)</small>
+    </span>
+  </div>
+
+  <!-- WhatsApp flotante -->
+  <a class="wa-float wa-btn" id="waFloat" href="#" target="_blank" rel="noopener">WhatsApp</a>
+
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#inicio" aria-label="Ir a inicio">
+          <img class="logo-img" src="logo-villanueva.png" alt="Villanueva 3 S.A." />
+          <div>
+            <strong>Villanueva 3 S.A.</strong>
+            <span>Transporte de hormigón · Camiones hormigonera</span>
+          </div>
+        </a>
+
+        <nav aria-label="Menú principal">
+          <ul>
+            <li><a href="#servicios">Servicio</a></li>
+            <li><a href="#timeline">Cómo trabajamos</a></li>
+            <li><a href="#flota">Flota</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+            <li><a href="#zona">Zona</a></li>
+            <li><a href="#recomendaciones">Descarga</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-cta">
+          <a class="btn whatsapp wa-btn" id="waHeader" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn primary" href="tel:+34679809239">Llamar jefe de planta</a>
+          <a class="btn company" href="tel:+34918155215">Llamar empresa</a>
+          <button class="hamburger" type="button" aria-label="Abrir menú" id="menuBtn"><span></span></button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+        <a href="#servicios">Servicio</a>
+        <a href="#timeline">Cómo trabajamos</a>
+        <a href="#flota">Flota</a>
+        <a href="#galeria">Galería</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#zona">Zona</a>
+        <a href="#recomendaciones">Descarga</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="band blue hero" id="inicio">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <h1>Transporte de hormigón con coordinación directa en obra.</h1>
+          <p>
+            En <b>Villanueva 3 S.A.</b> realizamos transporte de hormigón en camión hormigonera.
+            Organizamos rutas y horarios para que el suministro llegue cuando toca.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn whatsapp wa-btn" id="waHero" href="#" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn" href="tel:+34679809239">Llamar jefe de planta</a>
+            <a class="btn" href="tel:+34918155215">Llamar empresa</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Contacto rápido</h3>
+
+          <div style="display:grid; gap:10px; margin-top:10px;">
+            <div class="contact-item">
+              <div class="icon" aria-hidden="true"></div>
+              <div>
+                <b>Dirección</b>
+                <small>Paraje Villarejo Bajo S/N</small>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon" aria-hidden="true"></div>
+              <div>
+                <b>Horario</b>
+                <small>08:00 – 13:00<br/>15:00 – 18:00</small>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon" aria-hidden="true"></div>
+              <div>
+                <b>Teléfonos</b>
+                <small>
+                  Jefe de planta: <a href="tel:+34679809239">679 809 239</a><br/>
+                  Secundario: <a href="tel:+34690693660">690 693 660</a><br/>
+                  Terciario: <a href="tel:+34690625017">690 625 017</a><br/>
+                  Empresa: <a href="tel:+34918155215">918 155 215</a>
+                </small>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon" aria-hidden="true">
+              </div>
+              <div>
+                <b>Emails</b>
+                <small>
+                  <a href="mailto:ulisol@villanueva3.com">ulisol@villanueva3.com</a><br/>
+                  <a href="mailto:clarena3@villanueva3.com">clarena3@villanueva3.com</a>
+                </small>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+              <a class="btn whatsapp wa-btn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn primary" href="tel:+34679809239">Llamar jefe de planta</a>
+              <a class="btn company" href="tel:+34918155215">Llamar empresa</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" id="servicios">
+    <div class="container">
+      <h2 style="margin:0;color:var(--blue2);">Servicio</h2>
+      <p style="margin:6px 0 14px; color:var(--muted);">
+        Transporte de hormigón en camión hormigonera con coordinación de entregas.
+      </p>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true"></div>
+          <h3>Camiones hormigonera</h3>
+          <p>Entrega estable y segura para edificación, reformas y obra civil.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true"></div>
+          <h3>Planificación</h3>
+          <p>Organización por horarios para evitar esperas y mantener el ritmo de obra.</p>
+        </article>
+
+        <article class="card">
+          <div class="icon" aria-hidden="true"></div>
+          <h3>Atención directa</h3>
+          <p>Contacto rápido para accesos, maniobras, incidencias y cambios.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band light" id="timeline">
+    <div class="container">
+      <h2 style="margin:0;color:var(--blue2);">Cómo trabajamos</h2>
+      <p style="margin:6px 0 14px; color:var(--muted);">
+        Pasos simples para coordinar la entrega.
+      </p>
+
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-dot">1</div>
+          <div class="t-card">
+            <h3>Contacto</h3>
+            <p>Llamada o WhatsApp indicando obra, fecha/hora y volumen aproximado.</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot">2</div>
+          <div class="t-card">
+            <h3>Confirmación</h3>
+            <p>Confirmamos disponibilidad y dejamos el horario organizado.</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot">3</div>
+          <div class="t-card">
+            <h3>Entrega</h3>
+            <p>El camión llega en el tramo acordado y coordinamos ajustes si hace falta.</p>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-dot">4</div>
+          <div class="t-card">
+            <h3>Descarga</h3>
+            <p>Descarga segura. Si hay accesos o maniobras, se coordina en el momento.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" id="flota">
+    <div class="container">
+      <h2 style="margin:0;color:var(--blue2);">Flota y coordinación</h2>
+      <p style="margin:6px 0 14px; color:var(--muted);">Soporte por teléfono para ajustes en tiempo real.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Teléfonos</h3>
+          <p style="color:var(--muted); margin:0;">
+            Jefe de planta: <a href="tel:+34679809239"><b>679 809 239</b></a><br/>
+            Secundario: <a href="tel:+34690693660"><b>690 693 660</b></a><br/>
+            Terciario: <a href="tel:+34690625017"><b>690 625 017</b></a><br/>
+            Empresa: <a href="tel:+34918155215"><b>918 155 215</b></a>
+          </p>
+          <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn primary" href="tel:+34679809239">Llamar jefe de planta</a>
+            <a class="btn company" href="tel:+34918155215">Llamar empresa</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Horario y base</h3>
+          <p style="color:var(--muted); margin:0;">L–V: <b>08:00 – 13:00</b><br/><b>15:00 – 18:00</b></p>
+          <p style="color:var(--muted); margin:10px 0 0;">Dirección: <b>Paraje Villarejo Bajo S/N</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" id="galeria">
+    <div class="container">
+      <h2 style="margin:0;color:var(--blue2);">Galería</h2>
+      <p style="margin:6px 0 14px; color:var(--muted);">Imágenes de la flota y operativa.</p>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="img/galeria1.jpg" alt="Camión hormigonera - Villanueva 3 S.A." loading="lazy">
+          <div class="gallery-caption">Camión hormigonera</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="flota.jpg" alt="Flota en base - Villanueva 3 S.A." loading="lazy">
+          <div class="gallery-caption">Flota en base</div>
+        </div>
+
+        <div class="gallery-item">
+          <img src="img/galeria3.jpg" alt="Entrega en obra - Villanueva 3 S.A." loading="lazy">
+          <div class="gallery-caption">Entrega en obra</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band light" id="ubicacion">
+    <div class="container">
+      <h2 style="margin:0;color:var(--blue2);">Ubicación</h2>
+      <p style="margin:6px 0 14px; color:var(--muted);">Mapa de la ubicación.</p>
+
+      <div class="map" aria-label="Mapa Google">
+        <iframe
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=40.467444,-3.993556&z=16&t=k&output=embed"
+          title="Mapa - Villanueva 3 S.A.">
+        </iframe>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn primary"
+           href="https://www.google.com/maps/dir/?api=1&destination=40.4679608,-3.9887375"
+           target="_blank" rel="noopener">
+          Cómo llegar
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" id="zona">
+    <div class="container">
+      <h2 style="margin:0;color:var(--blue2);">Zona de servicio</h2>
+      <p style="margin:6px 0 0; color:var(--muted);">
+        <b>Villanueva 3 S.A.</b> presta servicio en <b>Villanueva de La Cañada</b> y alrededores.
+      </p>
+    </div>
+  </section>
+
+  <section class="band light" id="recomendaciones">
+    <div class="container">
+      <h2 style="margin:0;color:var(--blue2);">Zona de descarga</h2>
+      <p style="margin:6px 0 14px; color:var(--muted);">
+        Para descargar sin retrasos, recomendamos:
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon" aria-hidden="true"></div>
+          <h3>Acceso</h3>
+          <p>Acceso libre y firme, sin obstáculos ni cables bajos.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon" aria-hidden="true"></div>
+          <h3>Maniobra</h3>
+          <p>Espacio suficiente para maniobrar y girar con seguridad.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon" aria-hidden="true"></div>
+          <h3>Preparación</h3>
+          <p>Encofrados, personal y zona de vertido preparados a la llegada.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon" aria-hidden="true"></div>
+          <h3>Bombeo</h3>
+          <p>Avisar con antelación si se necesita bomba o descarga especial.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon" aria-hidden="true"></div>
+          <h3>Comunicación</h3>
+          <p>Para incidencias o dudas, contactar con jefe de planta.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon" aria-hidden="true"></div>
+          <h3>Anulación o rectificación</h3>
+          <p><b>No</b> por WhatsApp. <b>Siempre por llamada</b> al jefe de planta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" id="contacto">
+    <div class="container">
+      <h2 style="margin:0;color:var(--blue2);">Contacto</h2>
+      <p style="margin:6px 0 14px; color:var(--muted);">Escríbenos por WhatsApp o llámanos.</p>
+
+      <div class="contact-wrap">
+        <div class="card">
+          <h3 style="margin-top:0;">Datos</h3>
+
+          <div style="display:grid; gap:10px; margin-top:12px;">
+            <div class="contact-item">
+              <div class="icon" aria-hidden="true"></div>
+              <div>
+                <b>Dirección</b>
+                <small>Paraje Villarejo Bajo S/N</small>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon" aria-hidden="true"></div>
+              <div>
+                <b>Horario</b>
+                <small>08:00 – 13:00<br/>15:00 – 18:00</small>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon" aria-hidden="true"></div>
+              <div>
+                <b>Teléfonos</b>
+                <small>
+                  Jefe de planta: <a href="tel:+34679809239">679 809 239</a><br/>
+                  Secundario: <a href="tel:+34690693660">690 693 660</a><br/>
+                  Terciario: <a href="tel:+34690625017">690 625 017</a><br/>
+                  Empresa: <a href="tel:+34918155215">918 155 215</a>
+                </small>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="icon" aria-hidden="true"></div>
+              <div>
+                <b>Emails</b>
+                <small>
+                  <a href="mailto:ulisol@villanueva3.com">ulisol@villanueva3.com</a><br/>
+                  <a href="mailto:clarena3@villanueva3.com">clarena3@villanueva3.com</a>
+                </small>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+              <a class="btn whatsapp wa-btn" id="waContact" href="#" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn primary" href="tel:+34679809239">Llamar jefe de planta</a>
+              <a class="btn company" href="tel:+34918155215">Llamar empresa</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Pedir presupuesto (WhatsApp automático)</h3>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div>
+                <label for="name">Nombre</label>
+                <input id="name" name="name" type="text" placeholder="Tu nombre" />
+              </div>
+              <div>
+                <label for="phone">Teléfono</label>
+                <input id="phone" name="phone" type="tel" placeholder="Ej: 600 000 000" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="tucorreo@..." />
+              </div>
+              <div>
+                <label for="town">Localidad / Obra</label>
+                <input id="town" name="town" type="text" placeholder="Dónde se entrega" />
+              </div>
+            </div>
+
+            <div>
+              <label for="msg">Mensaje</label>
+              <textarea id="msg" name="msg" placeholder="Ej: fecha, hora, acceso, volumen..."></textarea>
+            </div>
+
+            <button class="btn whatsapp" type="button" id="sendWa">Enviar por WhatsApp</button>
+            <p class="note" id="formNote">Se abre WhatsApp con el mensaje preparado (jefe de planta).</p>
+
+            <div class="alert-urgente">
+              Anulación de pedido o rectificación: <b>no</b> por WhatsApp. <b>Siempre por llamada</b> al jefe de planta.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <b style="color:var(--blue2);">Villanueva 3 S.A.</b><br/>
+          <span>Transporte de hormigón · Camiones hormigonera</span>
+        </div>
+        <div>
+          <span>© <span id="year"></span> Villanueva 3 S.A. · Todos los derechos reservados</span><br/>
+          <span style="display:inline-block; margin-top:6px;">
+            <a href="#inicio" class="btn" style="padding:7px 10px;">Volver arriba</a>
+          </span>
+        </div>
+      </div>
+
+      <div class="legal-box">
+        <div><b>Información legal:</b> Villanueva 3 S.A. · Transporte de hormigón en camiones hormigonera.</div>
+        <div><b>Privacidad:</b> Los datos enviados se usan únicamente para responder a tu solicitud.</div>
+        <div><b>Urgencias:</b> Anulación o rectificación, <b>siempre por llamada</b> al jefe de planta.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("open"));
+      mobileMenu.querySelectorAll("a").forEach(a => {
+        a.addEventListener("click", () => mobileMenu.classList.remove("open"));
+      });
+    }
+
+    // WhatsApp (jefe de planta)
+    const WA_NUMBER = "34679809239";
+
+    function buildWhatsAppMessage() {
+      const name  = (document.getElementById("name")?.value || "").trim();
+      const phone = (document.getElementById("phone")?.value || "").trim();
+      const email = (document.getElementById("email")?.value || "").trim();
+      const town  = (document.getElementById("town")?.value || "").trim();
+      const msg   = (document.getElementById("msg")?.value || "").trim();
+
+      const allEmpty = !name && !phone && !email && !town && !msg;
+      if (allEmpty) {
+        return [
+          "Hola, necesito coordinar un transporte de hormigón.",
+          "Obra/localidad: ____",
+          "Fecha/hora: ____",
+          "Detalles (acceso/volumen): ____"
+        ].join("\n");
+      }
+
+      const lines = [];
+      lines.push("Hola, necesito coordinar un transporte de hormigón.");
+      if (name)  lines.push(`Nombre: ${name}`);
+      if (phone) lines.push(`Teléfono: ${phone}`);
+      if (email) lines.push(`Email: ${email}`);
+      if (town)  lines.push(`Obra / Localidad: ${town}`);
+      if (msg)   lines.push(`Mensaje: ${msg}`);
+      lines.push("Gracias.");
+      return lines.join("\n");
+    }
+
+    function updateWhatsAppLinks() {
+      const text = buildWhatsAppMessage();
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+      document.querySelectorAll(".wa-btn").forEach(el => el.href = url);
+      return url;
+    }
+
+    ["name","phone","email","town","msg"].forEach(id => {
+      document.getElementById(id)?.addEventListener("input", updateWhatsAppLinks);
+    });
+
+    updateWhatsAppLinks();
+
+    document.getElementById("sendWa")?.addEventListener("click", () => {
+      const url = updateWhatsAppLinks();
+      window.open(url, "_blank", "noopener");
+    });
+
+    // Lightbox galería
+    const galleryImages = Array.from(document.querySelectorAll("#galeria .gallery-item img"));
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCount = document.getElementById("lightboxCount");
+    const lightboxClose = document.getElementById("lightboxClose");
+    const btnPrev = document.getElementById("lightboxPrev");
+    const btnNext = document.getElementById("lightboxNext");
+
+    let currentIndex = 0;
+
+    function openLightboxByIndex(index){
+      if (!lightbox || !lightboxImg || !lightboxCount) return;
+      currentIndex = index;
+      const img = galleryImages[currentIndex];
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt || "Imagen";
+      lightboxCount.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox(){
+      if (!lightbox || !lightboxImg) return;
+      lightbox.classList.remove("open");
+      lightboxImg.src = "";
+      document.body.style.overflow = "";
+    }
+
+    function showPrev(){
+      currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+      openLightboxByIndex(currentIndex);
+    }
+
+    function showNext(){
+      currentIndex = (currentIndex + 1) % galleryImages.length;
+      openLightboxByIndex(currentIndex);
+    }
+
+    galleryImages.forEach((img, index) => {
+      img.addEventListener("click", () => openLightboxByIndex(index));
+    });
+
+    btnPrev?.addEventListener("click", (e) => { e.stopPropagation(); showPrev(); });
+    btnNext?.addEventListener("click", (e) => { e.stopPropagation(); showNext(); });
+    lightboxClose?.addEventListener("click", closeLightbox);
+
+    lightbox?.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox?.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showPrev();
+      if (e.key === "ArrowRight") showNext();
+    });
+
+    // Horario abierto/cerrado (sin emojis)
+    document.addEventListener("DOMContentLoaded", () => {
+      const box = document.getElementById("hoursFloat");
+      const statusEl = document.getElementById("hoursStatus");
+      const nextEl = document.getElementById("hoursNext");
+
+      if(!box || !statusEl || !nextEl) return;
+
+      function minutes(h, m){ return h * 60 + m; }
+      function formatHM(totalMin){
+        const h = Math.floor(totalMin / 60);
+        const m = totalMin % 60;
+        return String(h).padStart(2,"0") + ":" + String(m).padStart(2,"0");
+      }
+
+      const OPEN_1_START = minutes(8,0);
+      const OPEN_1_END   = minutes(13,0);
+      const OPEN_2_START = minutes(15,0);
+      const OPEN_2_END   = minutes(18,0);
+
+      function update(){
+        const madridDate = new Date(
+          new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" })
+        );
+
+        const day = madridDate.getDay(); // 0=Dom, 1=Lun... 5=Vie, 6=Sáb
+        const hh = madridDate.getHours();
+        const mm = madridDate.getMinutes();
+        const now = minutes(hh, mm);
+        const isWeekday = day >= 1 && day <= 5;
+
+        const open = isWeekday && (
+          (now >= OPEN_1_START && now < OPEN_1_END) ||
+          (now >= OPEN_2_START && now < OPEN_2_END)
+        );
+
+        if(open){
+          box.classList.remove("hours-closed");
+          box.classList.add("hours-open");
+          statusEl.textContent = "Abierto ahora";
+          nextEl.textContent = "Horario: 08:00–13:00 · 15:00–18:00 (L–V)";
+        }else{
+          box.classList.remove("hours-open");
+          box.classList.add("hours-closed");
+
+          let nextMsg = "Horario: 08:00–13:00 · 15:00–18:00 (L–V)";
+
+          if(isWeekday){
+            if(now < OPEN_1_START){
+              nextMsg = `Abrimos hoy a las ${formatHM(OPEN_1_START)}`;
+            }else if(now >= OPEN_1_END && now < OPEN_2_START){
+              nextMsg = `Abrimos hoy a las ${formatHM(OPEN_2_START)}`;
+            }else{
+              nextMsg = "Cerrado ahora. Abrimos el próximo día laborable a las 08:00";
+            }
+          }else{
+            nextMsg = "Cerrado ahora. Abrimos el próximo día laborable a las 08:00";
+          }
+
+          statusEl.textContent = "Cerrado ahora";
+          nextEl.textContent = nextMsg;
+        }
+      }
+
+      update();
+      setInterval(update, 60000);
+    });
+  </script>
+
+</body>
+</html>
+
